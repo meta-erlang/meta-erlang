@@ -43,10 +43,15 @@ ERLANG_APPLICATIONS:remove:class-native = "odbc wx observer debugger et jinterfa
 ERLANG_APPLICATIONS:remove:class-nativesdk = "odbc jinterface megaco \
     ${@bb.utils.contains('DISTRO_FEATURES_NATIVESDK', 'opengl', '', 'wx observer et debugger', d)}"
 
+ERLANG_JIT = "${@bb.utils.contains_any('TARGET_ARCH', 'x86_64 aarch64', 'jit', '', d)}"
+ERLANG_JIT:x86-x32 = ""
+
 PACKAGECONFIG:class-target ?= "pkgconfig zlib termcap \
                                ${@bb.utils.filter('DISTRO_FEATURES', 'systemd', d)} \
                                ${ERLANG_APPLICATIONS} \
-                               ei-dynamic-lib"
+                               ei-dynamic-lib \
+                               ${ERLANG_JIT} \
+                               "
 PACKAGECONFIG:class-native ?= "pkgconfig zlib termcap ${ERLANG_APPLICATIONS}"
 PACKAGECONFIG:class-nativesdk ?= "pkgconfig zlib termcap ${ERLANG_APPLICATIONS}"
 
@@ -59,6 +64,7 @@ PACKAGECONFIG[systemd] = "--enable-systemd,,systemd"
 PACKAGECONFIG[static-drivers] = "--enable-static-drivers,--disable-static-drivers,,"
 PACKAGECONFIG[static-nifs] = "--enable-static-nifs,--disable-static-nifs,,"
 PACKAGECONFIG[ei-dynamic-lib] = "--enable-ei-dynamic-lib,,,"
+PACKAGECONFIG[jit] = "--enable-jit,--disable-jit,,"
 
 # Only depends on kernel-module-sctp for target build
 LKSCTP_DEPS:class-target = "kernel-module-sctp"
