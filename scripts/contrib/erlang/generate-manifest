@@ -98,7 +98,6 @@ class Module(object):
         else:
           debug = self.DEBUG_PATHS.copy()
           debug.extend(debug_append)
-
         if dev == False:
           self.packages_enable.remove('dev')
           dev = []
@@ -117,7 +116,6 @@ class Module(object):
           pass
         else:
           staticdev = self.STATICDEV_PATHS.copy()
-          staticdev.extend(staticdev_append)
 
         base_paths = ' '.join(base if base else self.BASE_PATHS.copy())
         doc_paths = ' '.join(doc)
