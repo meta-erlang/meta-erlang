@@ -14,6 +14,8 @@ RECIPE_MAINTAINER = "João Henrique Ferreira de Freitas <joaohf@gmail.com>"
 SRC_URI = "git://github.com/dgud/wings;protocol=https;branch=master;destsuffix=wings \
            file://0001-Release-unix-without-makeself.sh.patch \
            file://0002-Update-IGL-EIGEN-and-cl-libs.patch \
+           file://wings.in \
+           file://erl.in \
            "
 
 # Remove -m64 parameter and bad host include paths
@@ -28,9 +30,7 @@ S = "${UNPACKDIR}/wings"
 
 inherit erlang-version features_check
 
-DEPENDS = "erlang erlang-native rebar3-native opencl-headers opencl-icd-loader"
-
-RDEPENDS:${PN} = "erlang wxwidgets"
+DEPENDS = "erlang erlang-native rebar3-native opencl-headers virtual/libopencl1"
 
 ERLANG_ERTS = "$(erl -version 2>&1 | gawk '{print $NF}' | tr -d '\n\r')"
 
@@ -79,7 +79,30 @@ do_install () {
     install -m 0644 $WX_PRIV/wxe_driver.so $WX_DIR
 
     # remove wings_convert script
-    rm ${D}/${libdir}/wings/wings_convert
+    rm ${D}/${libdir}/wings/wings_convert*
+
+    rm ${D}/${libdir}/wings/install_wings
+
+    # From https://github.com/dgud/wings/blob/master/unix/install_wings.src
+    sed -i -e 's,%INSTALL_DIR%,${libdir}/wings,g' ${UNPACKDIR}/wings.in
+    sed -i -e 's,%INSTALL_DIR%,${libdir}/wings,g' ${UNPACKDIR}/erl.in
+
+    install -m 0755 -d ${D}/${bindir}
+    install -m 0755 ${UNPACKDIR}/wings.in ${D}${bindir}/wings
+
+    # Just to not overwrite erl binary in /usr/bin, we install it in wings/bin
+    install -m 0755 -d ${D}/${libdir}/wings/bin
+    install -m 0755 ${UNPACKDIR}/erl.in ${D}/${libdir}/wings/bin/erl
+}
+
+do_install:append:class-nativesdk() {
+    create_wrapper ${D}${bindir}/wings \
+        INSTALL_DIR=${libdir}/wings \
+        FONTCONFIG_PATH=${sysconfdir}/fonts \
+        AMDGPU_ASIC_ID_TABLE_PATHS=${datadir}/libdrm
+    create_wrapper ${D}/${libdir}/wings/bin/erl INSTALL_DIR=${libdir}/wings
 }
 
 INSANE_SKIP:${PN} += "split-strip already-stripped ldflags"
+
+BBCLASSEXTEND = "nativesdk"
