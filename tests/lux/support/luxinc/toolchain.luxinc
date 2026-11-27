@@ -1,0 +1,27 @@
+
+[macro get_toolchain_script recipe]
+    !bitbake-getvar -r ${recipe} SDK_DEPLOY
+    ?SDK_DEPLOY="(.*)"
+    [local SDK_DEPLOY=$1]
+    [invoke wait-build-ok]
+
+    !bitbake-getvar -r ${recipe} TOOLCHAIN_OUTPUTNAME
+    ?TOOLCHAIN_OUTPUTNAME="(.*)"
+    [local TOOLCHAIN_OUTPUTNAME=$1]
+    [invoke wait-build-ok]
+[endmacro]
+
+[macro setup_toolchain tmpdir_toolchain toolchain_script]
+    [invoke setup_toolchain_with_environment "environment-setup-x86_64-pokysdk-linux" ${tmpdir_toolchain} ${toolchain_script}]
+[endmacro]
+
+[macro setup_toolchain_with_environment environment_setup tmpdir_toolchain toolchain_script]
+    # install toolchain
+    !${toolchain_script} -y -d ${tmpdir_toolchain}
+    [invoke wait-ok 60]
+
+    # source it and run a basic validation
+    !. ${tmpdir_toolchain}/${environment_setup}
+    [invoke ok]
+    [timeout]
+[endmacro]

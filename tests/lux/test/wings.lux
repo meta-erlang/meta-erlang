@@ -2,12 +2,63 @@
 
 [include ../support/luxinc/utils.luxinc]
 [include ../support/luxinc/bitbake-setup.luxinc]
+[include ../support/luxinc/toolchain.luxinc]
 
-[global MACHINES=qemuarm64]
+[macro check_wings]
+    [timeout 10]
 
-[shell cmd]
+    !erl
+    ?Erlang/OTP
+    ?Eshell
+    ?>
+
+    !erlang:system_info(system_version).
+    ?Erlang/OTP
+    ?>
+
+    !halt().
+    [invoke ok]
+[endmacro]
+
+[shell setup]
+    # create a temp folder for toolchain installation
+    !mktemp -d
+    ?^(/tmp.*)
+    [global TMPDIR_TOOLCHAIN=$1]
+    [invoke ok]
+
+    !${_CTRL_D_}
+    [endshell 0]
+
+[shell cmd-qemux86-64]
     [invoke bitbake-setup-prepare-env]
 
+    [invoke bitbake-setup "image example with wings" wings distro/poky machine/qemux86-64]
+
+    !bitbake -c cleansstate wings-image
+    [invoke wait-build-ok]
+
+    !bitbake wings-image
+    [invoke wait-build-ok]
+
+    !bitbake wings-tarball
+    [invoke wait-build-ok]
+
+    [invoke get_toolchain_script "wings-tarball"]
+    
+    [global TOOLCHAIN_SCRIPT=${SDK_DEPLOY}/${TOOLCHAIN_OUTPUTNAME}.sh]
+
+    # TODO
+    # !bitbake -c testimage wings-image
+    # [invoke build-ok]
+
+[shell wings-tarball-install]
+    [invoke setup_toolchain ${TMPDIR_TOOLCHAIN} ${TOOLCHAIN_SCRIPT}]
+
+    [invoke check_wings]
+
+[shell cmd-qemuarm64]
+    [invoke bitbake-setup-prepare-env]
 
     [invoke bitbake-setup "image example with wings" wings distro/poky machine/qemuarm64]
 
@@ -20,3 +71,7 @@
     # TODO
     # !bitbake -c testimage wings-image
     # [invoke build-ok]
+
+[cleanup]
+    !rm -rf ${TMPDIR_TOOLCHAIN}
+    [invoke ok]
