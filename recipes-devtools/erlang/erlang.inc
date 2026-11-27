@@ -41,7 +41,7 @@ ERLANG_APPLICATIONS:remove:class-native = "odbc wx observer debugger et jinterfa
 # to allow reltool for nativesdk. For the rest (observer, et and debugger) which use wx_object
 # it is safer to remove them from nativesdk support.
 ERLANG_APPLICATIONS:remove:class-nativesdk = "odbc jinterface megaco \
-    ${@bb.utils.contains('DISTRO_FEATURES', 'opengl', '', 'wx observer et debugger', d)}"
+    ${@bb.utils.contains('DISTRO_FEATURES_NATIVESDK', 'opengl', '', 'wx observer et debugger', d)}"
 
 PACKAGECONFIG:class-target ?= "pkgconfig zlib termcap \
                                ${@bb.utils.filter('DISTRO_FEATURES', 'systemd', d)} \
