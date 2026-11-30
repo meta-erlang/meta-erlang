@@ -8,7 +8,7 @@ SRC_URI += "file://0001-Use-autoconf-2.73.patch \
             file://0001-wx-Enable-wx-cross-compilation.patch \
             "
 
-SRCREV = "882bc060aca3f9491ba6345da56c5076793d31e2"
+SRCREV = "d15c130e484be2e97f49b4529e81ff9b99973a73"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files/28.5:"
 
