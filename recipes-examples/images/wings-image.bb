@@ -18,3 +18,6 @@ REQUIRED_DISTRO_FEATURES = "x11"
 
 QB_MEM ?= "-m 1024"
 IMAGE_ROOTFS_EXTRA_SPACE = "1048576"
+
+# Needed to check opencl state
+IMAGE_INSTALL:append = " clinfo"

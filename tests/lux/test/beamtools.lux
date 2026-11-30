@@ -2,28 +2,7 @@
 
 [include ../support/luxinc/utils.luxinc]
 [include ../support/luxinc/bitbake-setup.luxinc]
-
-[macro get_toolchain_script]
-    !bitbake-getvar -r beamtools-tarball SDK_DEPLOY
-    ?SDK_DEPLOY="(.*)"
-    [local SDK_DEPLOY=$1]
-    [invoke wait-build-ok]
-
-    !bitbake-getvar -r beamtools-tarball TOOLCHAIN_OUTPUTNAME
-    ?TOOLCHAIN_OUTPUTNAME="(.*)"
-    [local TOOLCHAIN_OUTPUTNAME=$1]
-    [invoke wait-build-ok]
-[endmacro]
-
-[macro setup_toolchain tmpdir_toolchain toolchain_script]
-    # install toolchain
-    !${toolchain_script} -y -d ${tmpdir_toolchain}
-    [invoke wait-ok 45]
-
-    # source it and run a basic validation
-    !. ${tmpdir_toolchain}/environment-setup-x86_64-pokysdk-linux
-    [invoke ok]
-[endmacro]
+[include ../support/luxinc/toolchain.luxinc]
 
 [macro check_erl]
     [timeout 10]
@@ -74,7 +53,7 @@
     !bitbake beamtools-tarball
     [invoke wait-build-ok]
 
-    [invoke get_toolchain_script]
+    [invoke get_toolchain_script "beamtools-tarball"]
     
     [global TOOLCHAIN_SCRIPT_NO_OPENGL=${SDK_DEPLOY}/${TOOLCHAIN_OUTPUTNAME}.sh]
 
@@ -94,7 +73,7 @@
     !bitbake beamtools-tarball
     [invoke wait-build-ok]
 
-    [invoke get_toolchain_script]
+    [invoke get_toolchain_script "beamtools-tarball"]
     
     [global TOOLCHAIN_SCRIPT_OPENGL=${SDK_DEPLOY}/${TOOLCHAIN_OUTPUTNAME}.sh]
 

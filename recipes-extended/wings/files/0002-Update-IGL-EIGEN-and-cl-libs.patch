@@ -4,6 +4,7 @@ From: =?UTF-8?q?Jo=C3=A3o=20Henrique=20Ferreira=20de=20Freitas?=
 Date: Tue, 10 Nov 2026 17:16:26 -0300
 Subject: [PATCH] Update IGL, EIGEN, and cl libs
 
+Upstream-Status: Inappropriate [oe specific]
 ---
  Makefile         | 10 +++++-----
  c_src/libigl.cpp |  4 +++-
