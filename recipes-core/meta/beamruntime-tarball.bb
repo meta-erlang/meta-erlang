@@ -21,13 +21,14 @@ TARGET_OS = "none"
 SDK_PACKAGE_ARCHS += "beamruntime-dummy-${SDKPKGSUFFIX}"
 
 SDKIMAGE_LINGUAS = "en-us"
+SDKIMAGE_FEATURES = ""
 
 require conf/include/beamtools.inc
 
-TOOLCHAIN_OUTPUTNAME ?= "${SDK_ARCH}-beamruntime-nativesdk-standalone-${DISTRO_VERSION}-${BEAMRUNTIME_VERSION}-${TCLIBC}-erlang-${ERLANG_VERSION}-elixir-${ELIXIR_VERSION}"
+TOOLCHAIN_OUTPUTNAME ?= "${SDK_ARCH}-beamruntime-nativesdk-standalone-${DISTRO_VERSION}-${BEAMRUNTIME_VERSION}-${TCLIBC}-erlang-${ERLANG_VERSION_NAME}-elixir-${ELIXIR_VERSION_NAME}"
 
 SDK_TITLE = "BEAM runtime"
-SDK_VERSION = "${@d.getVar('DISTRO_VERSION').replace('snapshot-${METADATA_REVISION}', 'snapshot')}-${BEAMRUNTIME_VERSION}-erlang-${ERLANG_VERSION}-elixir-${ELIXIR_VERSION}"
+SDK_VERSION = "${@d.getVar('DISTRO_VERSION').replace('snapshot-${METADATA_REVISION}', 'snapshot')}-${BEAMRUNTIME_VERSION}-erlang-${ERLANG_VERSION_NAME}-elixir-${ELIXIR_VERSION_NAME}"
 SDKPATHINSTALL = "/opt/beamruntime/${SDK_VERSION}"
 
 RDEPENDS = "${TOOLCHAIN_HOST_TASK}"
@@ -118,6 +119,6 @@ INHIBIT_DEFAULT_DEPS = "1"
 
 beamtools_add_version () {
 	local versionfile=$1
-	echo 'Erlang: ${ERLANG_VERSION}' >> $versionfile
-	echo 'Elixir: ${ELIXIR_VERSION}' >> $versionfile
+	echo 'Erlang: ${ERLANG_VERSION_NAME}' >> $versionfile
+	echo 'Elixir: ${ELIXIR_VERSION_NAME}' >> $versionfile
 }
