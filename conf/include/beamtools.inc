@@ -17,3 +17,8 @@ PREFERRED_VERSION_nativesdk-elixir = "${ELIXIR_VERSION}"
 PREFERRED_VERSION_gleam = "${GLEAM_VERSION}"
 PREFERRED_VERSION_gleam-native = "${GLEAM_VERSION}"
 PREFERRED_VERSION_nativesdk-gleam = "${GLEAM_VERSION}"
+
+# Version strings without BitBake wildcards ('%' or '*'), safe for file/dir names
+ERLANG_VERSION_NAME = "${@d.getVar('ERLANG_VERSION').replace('%', '').replace('*', '')}"
+ELIXIR_VERSION_NAME = "${@d.getVar('ELIXIR_VERSION').replace('%', '').replace('*', '')}"
+GLEAM_VERSION_NAME = "${@d.getVar('GLEAM_VERSION').replace('%', '').replace('*', '')}"

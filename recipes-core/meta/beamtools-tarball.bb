@@ -7,6 +7,7 @@ TOOLCHAIN_TARGET_TASK ?= ""
 
 TOOLCHAIN_HOST_TASK ?= "\
     nativesdk-sdk-provides-dummy \
+    nativesdk-buildtools-perl-dummy \
     nativesdk-rebar3 \
     nativesdk-erlfmt \
     nativesdk-elvis \
@@ -28,16 +29,17 @@ PACKAGE_ARCHS = ""
 TARGET_ARCH = "none"
 TARGET_OS = "none"
 
-SDK_PACKAGE_ARCHS += "beamtools-dummy-${SDKPKGSUFFIX}"
+SDK_PACKAGE_ARCHS += "beamtools-dummy-${SDKPKGSUFFIX} buildtools-dummy-${SDKPKGSUFFIX}"
 
 SDKIMAGE_LINGUAS = "en-us"
+SDKIMAGE_FEATURES = ""
 
 require conf/include/beamtools.inc
 
-TOOLCHAIN_OUTPUTNAME ?= "${SDK_ARCH}-beamtools-nativesdk-standalone-${DISTRO_VERSION}-${BEAMTOOLS_VERSION}-erlang-${ERLANG_VERSION}-elixir-${ELIXIR_VERSION}-gleam-${GLEAM_VERSION}"
+TOOLCHAIN_OUTPUTNAME ?= "${SDK_ARCH}-beamtools-nativesdk-standalone-${DISTRO_VERSION}-${BEAMTOOLS_VERSION}-erlang-${ERLANG_VERSION_NAME}-elixir-${ELIXIR_VERSION_NAME}-gleam-${GLEAM_VERSION_NAME}"
 
 SDK_TITLE = "BEAM tools"
-SDK_VERSION = "${@d.getVar('DISTRO_VERSION').replace('snapshot-${METADATA_REVISION}', 'snapshot')}-${BEAMTOOLS_VERSION}-erlang-${ERLANG_VERSION}-elixir-${ELIXIR_VERSION}-gleam-${GLEAM_VERSION}"
+SDK_VERSION = "${@d.getVar('DISTRO_VERSION').replace('snapshot-${METADATA_REVISION}', 'snapshot')}-${BEAMTOOLS_VERSION_NAME}-erlang-${ERLANG_VERSION_NAME}-elixir-${ELIXIR_VERSION_NAME}-gleam-${GLEAM_VERSION_NAME}"
 SDKPATHINSTALL = "/opt/beamtools/${SDK_VERSION}"
 
 RDEPENDS = "${TOOLCHAIN_HOST_TASK}"
@@ -128,7 +130,7 @@ INHIBIT_DEFAULT_DEPS = "1"
 
 beamtools_add_version () {
 	local versionfile=$1
-	echo 'Erlang: ${ERLANG_VERSION}' >> $versionfile
-	echo 'Elixir: ${ELIXIR_VERSION}' >> $versionfile
-	echo 'Gleam: ${GLEAM_VERSION}' >> $versionfile
+	echo 'Erlang: ${ERLANG_VERSION_NAME}' >> $versionfile
+	echo 'Elixir: ${ELIXIR_VERSION_NAME}' >> $versionfile
+	echo 'Gleam: ${GLEAM_VERSION_NAME}' >> $versionfile
 }
