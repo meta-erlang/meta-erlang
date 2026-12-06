@@ -10,5 +10,6 @@
 
 # Configuration for bitbake-setup parameters
 [config var=BBS_TOP_DIR_PREFIX=/data-work/yocto/builds]
+[config var=BBS_TOP_DIR_NAME="bitbake-builds-${YOCTO_RELEASE}"]
 [config var=BBS_DL_DIR=/data-work/yocto/downloads]
 [config var=BBS_USE_FULL_SETUP_DIR_NAME=yes]
