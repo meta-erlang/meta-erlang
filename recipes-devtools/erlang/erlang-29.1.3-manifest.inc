@@ -37,7 +37,7 @@ ERLANG_APPLICATIONS = "\
     syntax-tools \
     tftp \
     tools \
-    ${@bb.utils.contains("BBFILE_COLLECTIONS", "openembedded-layer", "wx", "", d)} \
+    ${@bb.utils.have_layer("meta-oe", d, "wx", "")} \
     xmerl \
 "
 PACKAGECONFIG[asn1] = "--with-asn1,--without-asn1,,"

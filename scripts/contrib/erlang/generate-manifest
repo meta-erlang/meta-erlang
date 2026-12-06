@@ -334,7 +334,7 @@ class MakefileMaker:
         self.out('ERLANG_APPLICATIONS = "\\')
         for name, _ in sorted(self.packageconfigs.items()):
             if name == "wx":
-                self.out('    ${@bb.utils.contains("BBFILE_COLLECTIONS", "openembedded-layer", "wx", "", d)} \\')
+                self.out('    ${@bb.utils.have_layer("meta-oe", d, "wx", "")} \\')
             else:
                 self.out(f'    {name} \\')
         self.out('"')
