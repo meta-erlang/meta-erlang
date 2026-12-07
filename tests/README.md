@@ -69,7 +69,7 @@ lux --var YOCTO_DIR=/my/yocto <testcase>.lux
 ## bitbake-setup configuration
 
 The file
-[tests/configurations/meta-erlang-poky-master.conf.json](configurations/meta-erlang-poky-master.conf.json)
+[tests/configurations/meta-erlang-poky-wrynose.conf.json](configurations/meta-erlang-poky-wrynose.conf.json)
 is used by
 [`bitbake-setup`](https://docs.yoctoproject.org/bitbake/dev/bitbake-user-manual/bitbake-user-manual-environment-setup.html#)
 to configure the different BitBake environments exercised by the tests.
