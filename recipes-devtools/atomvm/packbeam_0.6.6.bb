@@ -3,7 +3,7 @@ DESCRIPTION = "A tool for aggregating beam and other file types into a single fi
 code base for an AtomVM application."
 HOMEPAGE = "https://atomvm.org/"
 
-LICENSE = "Apache-2.0 AND LGPL-2.1-only"
+LICENSE = "Apache-2.0 & LGPL-2.1-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \
                     file://LICENSES/LGPL-2.1-or-later.txt;md5=4fbd65380cdd255951079008b364516c"
 
