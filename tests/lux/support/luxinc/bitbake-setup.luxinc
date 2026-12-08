@@ -18,7 +18,7 @@
       --non-interactive \
       --source-overrides develop-branch.json \
       --setup-dir-name "$$(echo $dirname | tr -d '%')" \
-      configurations/meta-erlang-poky-master.conf.json \
+      configurations/meta-erlang-poky-${YOCTO_RELEASE}.conf.json \
       "$config" $distro $machine
     """
     [invoke wait-build-ok]
