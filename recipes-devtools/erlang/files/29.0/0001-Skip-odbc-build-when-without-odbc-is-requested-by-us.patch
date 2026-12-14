@@ -1,4 +1,4 @@
-From acae2e81bf0da568a18f31ad2c9a45f1ee45053d Mon Sep 17 00:00:00 2001
+From 311463642183571e8d120ccfd5b536a568b97f38 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jo=C3=A3o=20Henrique=20Ferreira=20de=20Freitas?=
  <joaohf@gmail.com>
 Date: Fri, 17 Apr 2026 18:59:17 -0300
@@ -17,10 +17,10 @@ Upstream-Status: Inappropriate [OE specific]
  1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/configure.src b/configure.src
-index d01b2d3215..643e40456d 100644
+index 23ae000cf0..b5492329ad 100644
 --- a/configure.src
 +++ b/configure.src
-@@ -165,11 +165,13 @@ while test $# != 0; do
+@@ -169,11 +169,13 @@ while test $# != 0; do
                             [ "$skip_app" = "erl_interface" ]; then
                          echo "ERROR: $skip_app is a mandatory application" 1>&2
                          exit 1

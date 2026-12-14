@@ -15,6 +15,6 @@ SRC_URI += "file://0001-Enable-x32-support-for-crypto-configure.patch \
             file://0001-wx-Enable-wx-cross-compilation.patch \
            "
 
-SRCREV = "734f60facc784915e6ae24b2514632c60923cc59"
+SRCREV = "eebeee42f754645168ca174969ca44c75f946293"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files/27:"
