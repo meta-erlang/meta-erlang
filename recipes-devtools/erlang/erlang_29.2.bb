@@ -8,7 +8,7 @@ SRC_URI += "file://0001-Use-autoconf-2.73.patch \
             file://0001-Skip-odbc-build-when-without-odbc-is-requested-by-us.patch \
             "
 
-SRCREV = "7b8fb15471dbd48099aef8ab676d0784cf6d9291"
+SRCREV = "4a11817e5a5d17296c59884a4639e6e81ea56da3"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files/29.0:"
 
