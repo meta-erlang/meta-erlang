@@ -79,6 +79,7 @@
                     "description": "Target machines",
                     "options" : [
                         { "name": "machine/qemux86-64", "description": "x86-64 system on QEMU" },
+                        { "name": "machine/qemux86", "description": "x86 system on QEMU" },
                         { "name": "machine/qemuarm64", "description": "ARMv8 system on QEMU" },
                         { "name": "machine/qemuriscv64", "description": "RISC-V system on QEMU" },
                         { "name": "machine/genericarm64", "description": "Arm64 SystemReady IR/ES platforms" },

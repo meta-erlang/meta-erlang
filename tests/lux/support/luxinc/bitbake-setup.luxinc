@@ -26,4 +26,8 @@
     !. $BBS_TOP_DIR_PREFIX/$BBS_TOP_DIR_NAME/$$(echo $dirname | tr -d '%')/build/init-build-env
     [invoke build-ok]
 
+    # make sure to initiate the asked machine, bitbake-setup will not recreate
+    # again if the environment has been created before.
+    !bitbake-config-build enable-fragment $machine
+    [invoke build-ok]
 [endmacro]
