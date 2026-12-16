@@ -4,7 +4,7 @@ DEPENDS += "erlang erlang-native"
 base_erlang_release = "${libdir}/${BPN}"
 erlang_release = "${D}/${base_erlang_release}"
 
-ALLOW_EMPTY:${PN}-staticdev = "1"
+ALLOW_EMPTY:${PN}-staticdev = True
 DESCRIPTION:${PN}-staticdev = ""
 RDEPENDS:${PN}-staticdev = ""
 FILES:${PN}-staticdev = "\
@@ -12,7 +12,7 @@ FILES:${PN}-staticdev = "\
     ${base_erlang_release}/lib/*/priv/*.a \
     "
 
-ALLOW_EMPTY:${PN}-dev = "1"
+ALLOW_EMPTY:${PN}-dev = True
 DESCRIPTION:${PN}-dev = ""
 RDEPENDS:${PN}-dev = ""
 FILES:${PN}-dev = "\
@@ -24,7 +24,7 @@ FILES:${PN}-dev = "\
     ${base_erlang_release}/erts*/src \
     "
 
-ALLOW_EMPTY:${PN}-dbg = "1"
+ALLOW_EMPTY:${PN}-dbg = True
 DESCRIPTION:${PN}-dbg = ""
 RDEPENDS:${PN}-dbg = ""
 FILES:${PN}-dbg = "\
@@ -36,14 +36,14 @@ FILES:${PN}-dbg = "\
     /usr/src/debug \
     "
 
-ALLOW_EMPTY:${PN}-erts-staticdev = "1"
+ALLOW_EMPTY:${PN}-erts-staticdev = True
 DESCRIPTION:${PN}-erts-staticdev = ""
 RDEPENDS:${PN}-erts-staticdev = ""
 FILES:${PN}-erts-staticdev = "\
     ${base_erlang_release}/erts-*/lib \
     "
 
-ALLOW_EMPTY:${PN}-erts-doc = "1"
+ALLOW_EMPTY:${PN}-erts-doc = True
 DESCRIPTION:${PN}-erts-doc = ""
 RDEPENDS:${PN}-erts-doc = ""
 FILES:${PN}-erts-doc = "\
@@ -51,7 +51,7 @@ FILES:${PN}-erts-doc = "\
     ${base_erlang_release}/erts-*/man \
     "
 
-ALLOW_EMPTY:${PN}-erts = "1"
+ALLOW_EMPTY:${PN}-erts = True
 DESCRIPTION:${PN}-erts = ""
 RDEPENDS:${PN}-erts = ""
 FILES:${PN}-erts = "\
@@ -71,7 +71,7 @@ FILES:${PN}-erts = "\
     ${base_erlang_release}/erts-*/bin/start_erl \
     "
 
-ALLOW_EMPTY:${PN}-dev-tools = "1"
+ALLOW_EMPTY:${PN}-dev-tools = True
 DESCRIPTION:${PN}-dev-tools = ""
 RDEPENDS:${PN}-dev-tools = ""
 FILES:${PN}-dev-tools = "\
@@ -81,7 +81,7 @@ FILES:${PN}-dev-tools = "\
     ${base_erlang_release}/erts-*/bin/typer \
     "
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 DESCRIPTION:${PN} = ""
 RDEPENDS:${PN} += "${PN}-erts"
 FILES:${PN} += "\
