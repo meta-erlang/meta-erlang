@@ -6,7 +6,7 @@
 
 [global OTP=29%]
 [global ELIXIR=1.20%]
-[global MACHINES=qemuarm64 qemux86-64]
+[global MACHINES=qemuarm64 qemux86-64 qemux86]
 
 [shell cmd]
     [loop machine $MACHINES]

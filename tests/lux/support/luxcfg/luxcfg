@@ -4,7 +4,7 @@
 [config var=YOCTO_DIR=/data-work/yocto]
 [config case_timeout=21600000]
 [config suite_timeout=infinity]
-[config timeout=14400000]
+[config timeout=18000000]
 [config progress=summary]
 [config var=WORKDIR=../../]
 
