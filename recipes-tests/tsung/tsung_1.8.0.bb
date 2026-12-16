@@ -36,7 +36,7 @@ do_install:append() {
 		${D}/${bindir}/tsung-recorder
 }
 
-ALLOW_EMPTY:${PN}-tools = "1"
+ALLOW_EMPTY:${PN}-tools = True
 DESCRIPTION:${PN}-tools = ""
 RDEPENDS:${PN}-tools = "${PN} perl python3"
 FILES:${PN}-tools = "${bindir}/tsplot ${bindir}/tsung-recorder \

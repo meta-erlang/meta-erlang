@@ -126,7 +126,7 @@ EOF
 TOOLCHAIN_NEED_CONFIGSITE_CACHE = ""
 
 # The recipe doesn't need any default deps
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 beamtools_add_version () {
 	local versionfile=$1
