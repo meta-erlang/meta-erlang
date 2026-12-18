@@ -7,7 +7,7 @@ RDEPENDS:${PN} = "erlang"
 
 B ?= "${S}"
 
-do_configure[network] = "1"
+do_configure[network] = True
 
 HEX_ORGANIZATION_TOKEN ?= ""
 HEX_ORGANIZATION ?= ""

@@ -28,7 +28,7 @@ export MIX_REBAR3 = "${UNPACKDIR}/recipe-sysroot-native/usr/bin/rebar3"
 # Due exerl plugin used by erlang-red, it's necessary to allow
 # network access during compile phase. Because exerl will try to
 # get dependencies (hex, mix, etc) when build starts.
-do_compile[network] = "1"
+do_compile[network] = True
 
 # Avoid building QUIC for emqtt client
 export BUILD_WITHOUT_QUIC = "1"

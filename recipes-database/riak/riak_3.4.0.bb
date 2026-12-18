@@ -41,7 +41,7 @@ USERADD_PARAM:${PN}-erts  = "--system --create-home --home /var/lib/riak -g riak
 REBAR3_PROFILE = "rel"
 REBAR3_RELEASE_NAME = "${PN}"
 
-do_compile[network] = "1"
+do_compile[network] = True
 
 export ERL_COMPILER_OPTIONS = "deterministic"
 
