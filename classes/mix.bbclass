@@ -10,9 +10,9 @@ MIX_ENV ?= "prod"
 # erlang system libs, target system was striped
 INSANE_SKIP:${PN} += "already-stripped"
 
-do_configure[network] = "1"
-do_compile[network] = "1"
-do_install[network] = "1"
+do_configure[network] = True
+do_compile[network] = True
+do_install[network] = True
 
 HEX_ORGANIZATION_TOKEN ?= ""
 HEX_ORGANIZATION ?= ""

@@ -14,7 +14,7 @@ export REBAR_BASE_DIR = "${B}"
 # erlang system libs, target system was striped
 INSANE_SKIP:${PN} += "already-stripped"
 
-do_configure[network] = "1"
+do_configure[network] = True
 
 export ERL_COMPILER_OPTIONS = "deterministic"
 
