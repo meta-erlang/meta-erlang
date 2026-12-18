@@ -34,8 +34,8 @@ DEPENDS = "erlang erlang-native rebar3-native opencl-headers virtual/libopencl1"
 
 ERLANG_ERTS = "$(erl -version 2>&1 | gawk '{print $NF}' | tr -d '\n\r')"
 
-do_configure[network] = "1"
-do_compile[network] = "1"
+do_configure[network] = True
+do_compile[network] = True
 
 # These two prefuncs are very ugly, but I could not find a better
 # way to patch wings as it downloads external dependency during build time.

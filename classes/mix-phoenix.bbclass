@@ -1,6 +1,6 @@
 inherit mix
 
-do_compile[network] = "1"
+do_compile[network] = True
 
 # see https://hexdocs.pm/phoenix/releases.html
 do_compile:append() {

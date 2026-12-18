@@ -39,7 +39,7 @@ PR = "r0"
 
 inherit rebar3-brokensep useradd update-rc.d systemd erlang-version
 
-do_compile[network] = "1"
+do_compile[network] = True
 
 REBAR3_RELEASE_NAME = "vernemq"
 REBAR3_PROFILE = "default"
