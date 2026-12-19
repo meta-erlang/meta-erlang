@@ -50,7 +50,7 @@ USERADD_PARAM:${PN}  = "--system --create-home --home /var/lib/couchdb -g couchd
 
 export ERL_COMPILER_OPTIONS = "deterministic"
 
-do_configure[network] = "1"
+do_configure[network] = True
 
 do_configure:append:class-target() {
     sed -i "s:-L/usr/local/lib:\$LDFLAGS:g" ${B}/src/couch/rebar.config.script

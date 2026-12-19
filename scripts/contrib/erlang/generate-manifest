@@ -428,7 +428,7 @@ class MakefileMaker:
             #
             # write out the description, revision and dependencies
             #
-            self.out('ALLOW_EMPTY:%s = "1"' % (name))
+            self.out('ALLOW_EMPTY:%s = True' % (name))
             self.out('DESCRIPTION:%s = "%s"' % (name, desc))
             self.out('RDEPENDS:%s = "%s"' % (name, deps))
 
@@ -477,7 +477,7 @@ class MakefileMaker:
                     line += "    %s \\\n" % name
 
         self.out("%s \"" % line)
-        self.out('ALLOW_EMPTY:${PN}-modules = "1"')
+        self.out('ALLOW_EMPTY:${PN}-modules = True')
         self.out("")
 
         self.out('DESCRIPTION:${PN}-modules-dev = "All Erlang modules for developers"')
@@ -496,7 +496,7 @@ class MakefileMaker:
                     line += "    %s \\\n" % name
 
         self.out("%s \"" % line)
-        self.out('ALLOW_EMPTY:${PN}-modules-dev = "1"')
+        self.out('ALLOW_EMPTY:${PN}-modules-dev = True')
 
 
     def doEpilog(self):
