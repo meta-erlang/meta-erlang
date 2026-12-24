@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=e23fadd6ceef8c618fc1c65191d846fa"
 
 RECIPE_MAINTAINER = "João Henrique Ferreira de Freitas <joaohf@gmail.com>"
 
-SRCREV = "692847dc466ab6370eed9dd2596d569fe52dc763"
+SRCREV = "4fc9b7417c2f82a169ab431e877dbb434bf9e181"
 PR = "r0"
 SRC_URI = "git://github.com/livebook-dev/livebook;branch=v0.19;protocol=https \
            file://livebook.service \
