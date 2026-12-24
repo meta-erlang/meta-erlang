@@ -1,7 +1,15 @@
 .PHONY: test
 
+export LUX_SYSTEM_FLAGS = --config_dir ../support/luxcfg
 LUX_OPTIONS +=
 LUX_FILES ?= .
+LUX_BIN ?= lux
+
+# Override the default BBS_SOURCE_OVERRIDES from ../support/luxcfg/luxcfg:
+#   make test BBS_SOURCE_OVERRIDES=develop-branch.json.local
+ifdef BBS_SOURCE_OVERRIDES
+override LUX_OPTIONS += --var BBS_SOURCE_OVERRIDES=$(BBS_SOURCE_OVERRIDES)
+endif
 
 LUX_FILES_ERLANG = "beam_otp_29_ex_118.lux beam_otp_28_ex_118.lux beam_otp_27_ex_118.lux beam_otp_26_ex_118.lux"
 
@@ -11,7 +19,7 @@ LUX_FILES_ERLANG = "beam_otp_29_ex_118.lux beam_otp_28_ex_118.lux beam_otp_27_ex
 all: test
 
 test: ## Run lux test scripts. LUX_FILES variable can be used to run specific scripts.
-	lux --config_dir ../support/luxcfg --progress=summary $(LUX_OPTIONS) $(LUX_FILES)
+	$(LUX_BIN) --progress=summary $(LUX_OPTIONS) $(LUX_FILES)
 
 test-erlang: ## Run lux test for all supported erlang versions.
 	$(MAKE) test LUX_FILES=$(LUX_FILES_ERLANG)

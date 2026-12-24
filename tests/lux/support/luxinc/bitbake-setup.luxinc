@@ -16,7 +16,7 @@
       --setting default use-full-setup-dir-name $BBS_USE_FULL_SETUP_DIR_NAME \
       init \
       --non-interactive \
-      --source-overrides develop-branch.json \
+      --source-overrides ${BBS_SOURCE_OVERRIDES} \
       --setup-dir-name "$$(echo $dirname | tr -d '%')" \
       configurations/meta-erlang-poky-${YOCTO_RELEASE}.conf.json \
       "$config" $distro $machine
