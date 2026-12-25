@@ -1,0 +1,173 @@
+From 50bdd67d755c5d9663f3139dc856b3669854307d Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jo=C3=A3o=20Henrique=20Ferreira=20de=20Freitas?=
+ <joaohf@gmail.com>
+Date: Thu, 24 Dec 2026 19:56:28 -0300
+Subject: [PATCH] Let later config var settings override earlier ones
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Config values are merged in increasing order of precedence (defaults,
+config files, script, command line), and the var list is appended to
+in that order. Variables are looked up by first match, so a variable
+set in a config file could not be overridden by [config var=...] in
+the script or by --var on the command line, contrary to the docs.
+
+When a var setting is added, remove earlier settings of the same
+variable, so the one with the highest precedence is used.
+
+Document the precedence of var settings under --var. Also correct the
+description of [config Var=Value], which said that script settings
+take precedence over command line options. That has not been the case
+for any parameter: e.g. --timeout overrides [config timeout=...] in a
+script, as the lookup order in "Configuration parameters" states.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Tested-by: João Henrique Ferreira de Freitas <joaohf@gmail.com>
+
+Upstream-Status: Submitted [https://github.com/hawk/lux/pull/63]
+---
+ doc/config_params.md.src                     |  6 ++++-
+ doc/script_syntax.md.src                     |  5 ++--
+ src/lux_case.erl                             | 17 ++++++++++++-
+ test/var_override.delux                      | 26 ++++++++++++++++++++
+ test/var_override/config_var.lux             |  5 ++++
+ test/var_override/luxcfg/var_override.luxcfg |  2 ++
+ test/var_override/script_var.lux             |  7 ++++++
+ 7 files changed, 64 insertions(+), 4 deletions(-)
+ create mode 100644 test/var_override.delux
+ create mode 100644 test/var_override/config_var.lux
+ create mode 100644 test/var_override/luxcfg/var_override.luxcfg
+ create mode 100644 test/var_override/script_var.lux
+
+diff --git a/doc/config_params.md.src b/doc/config_params.md.src
+index e818454..4b8e8df 100644
+--- a/doc/config_params.md.src
++++ b/doc/config_params.md.src
+@@ -121,7 +121,11 @@ given. Defaults to `.*.lux$`.
+ 
+ **--var**  
+ Overrides environment variable settings. Each entry must be of the
+-form `var=value`.
++form `var=value`. If the same variable is set more than once, the
++setting with the highest precedence wins: `--var` on the command line
++overrides `[config var=...]` in a script, which in turn overrides
++`[config var=...]` in a `.luxcfg` file. Variables with other names
++are not affected.
+ 
+ **--config\_name ConfigName**  
+ Normally Lux figures out which system software/hardware it runs on,
+diff --git a/doc/script_syntax.md.src b/doc/script_syntax.md.src
+index 443e865..bf68900 100644
+--- a/doc/script_syntax.md.src
++++ b/doc/script_syntax.md.src
+@@ -444,8 +444,9 @@ assignment takes place during parsing of the script file. The
+ configuration parameters in **architecture specific files** can be
+ overridden by **command line options**. For example `[config
+ timeout=2000]` can be overridden with `--timeout=4000`.  Explicit
+-`[config Var=Value]` settings in scripts takes however precedence over
+-settings in architecture specific files and command line options. See
++`[config Var=Value]` settings in scripts take precedence over settings
++in architecture specific files, but can in turn be overridden by
++command line options. See
+ the section *Configuration parameters* about valid configuration
+ parameters. Some config parameters can have multiple values, such as
+ `skip` and `require`. See their respective descriptions. See also the
+diff --git a/src/lux_case.erl b/src/lux_case.erl
+index 2dfac67..53b8152 100644
+--- a/src/lux_case.erl
++++ b/src/lux_case.erl
+@@ -454,13 +454,28 @@ append_config_val(Name, Val, Oper, SubTypes, Pos, OldI, OldU) ->
+             NewVals =
+                 case Oper =:= reset andalso not lists:member(Name, OldU) of
+                     true  -> [NewVal];
+-                    false -> OldVals ++ [NewVal]
++                    false -> drop_overridden(Name, NewVal, OldVals) ++ [NewVal]
+                 end,
+             {{ok, setelement(Pos, NewI, NewVals)}, NewU};
+         {error, Reason} ->
+             {{error, Reason}, OldU}
+     end.
+ 
++%% Config values are applied in increasing order of precedence
++%% (defaults, config files, script, command line) and variables are
++%% looked up by first match. Remove earlier settings of the same
++%% variable, so the one with the highest precedence is used.
++drop_overridden(var, NewVal, OldVals) ->
++    case lists:splitwith(fun(C) -> C =/= $= end, NewVal) of
++        {VarName, [$= | _]} ->
++            Prefix = VarName ++ "=",
++            [V || V <- OldVals, not lists:prefix(Prefix, V)];
++        _ ->
++            OldVals
++    end;
++drop_overridden(_Name, _NewVal, OldVals) ->
++    OldVals.
++
+ wait_for_done(I, Pid, Docs) ->
+     receive
+         {suite_timeout, SuiteTimeout} ->
+diff --git a/test/var_override.delux b/test/var_override.delux
+new file mode 100644
+index 0000000..44ff1ae
+--- /dev/null
++++ b/test/var_override.delux
+@@ -0,0 +1,26 @@
++[doc Precedence of config var settings]
++
++[include include/macros.luxinc]
++
++[macro run_lux log_dir vars file]
++    !$${LUX_BIN}/lux --log_dir=$LUX_EXTRA_LOGS/${log_dir} \
++                --config_dir=var_override/luxcfg \
++                --config_name=var_override \
++                ${vars} var_override/${file}
++    [invoke check_status $OK]
++[endmacro]
++
++[shell test]
++    -LUX ERROR
++
++    [progress config file]
++    [invoke run_lux config "--var=EXPECTED=from_config" config_var.lux]
++
++    [progress command line overrides config file]
++    [invoke run_lux cmd_cfg "--var=EXPECTED=from_cmd --var=MY_VAR=from_cmd" config_var.lux]
++
++    [progress script overrides config file]
++    [invoke run_lux script "--var=EXPECTED=from_script" script_var.lux]
++
++    [progress command line overrides script]
++    [invoke run_lux cmd_script "--var=EXPECTED=from_cmd --var=MY_VAR=from_cmd" script_var.lux]
+diff --git a/test/var_override/config_var.lux b/test/var_override/config_var.lux
+new file mode 100644
+index 0000000..ccebae6
+--- /dev/null
++++ b/test/var_override/config_var.lux
+@@ -0,0 +1,5 @@
++[doc Print variables set in the config file and on the command line]
++
++[shell show]
++    !echo "MY_VAR=<$MY_VAR> OTHER_VAR=<$OTHER_VAR>"
++    ?MY_VAR=<${EXPECTED}> OTHER_VAR=<from_config>
+diff --git a/test/var_override/luxcfg/var_override.luxcfg b/test/var_override/luxcfg/var_override.luxcfg
+new file mode 100644
+index 0000000..6eee56e
+--- /dev/null
++++ b/test/var_override/luxcfg/var_override.luxcfg
+@@ -0,0 +1,2 @@
++[config var=MY_VAR=from_config]
++[config var=OTHER_VAR=from_config]
+diff --git a/test/var_override/script_var.lux b/test/var_override/script_var.lux
+new file mode 100644
+index 0000000..0bb96ba
+--- /dev/null
++++ b/test/var_override/script_var.lux
+@@ -0,0 +1,7 @@
++[doc Script config var overrides the config file]
++
++[config var=MY_VAR=from_script]
++
++[shell show]
++    !echo "MY_VAR=<$MY_VAR> OTHER_VAR=<$OTHER_VAR>"
++    ?MY_VAR=<${EXPECTED}> OTHER_VAR=<from_config>
