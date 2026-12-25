@@ -1,0 +1,114 @@
+From b44f58780865ffbc097c418992fb99cb08beea87 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jo=C3=A3o=20Henrique=20Ferreira=20de=20Freitas?=
+ <joaohf@gmail.com>
+Date: Sat, 26 Dec 2026 18:30:10 -0300
+Subject: [PATCH] Fixes for OTP 30
+
+ - Add EXIT_SIGNAL macro to decide, based on OTP_RELEASE,
+   when to use exit_signal/2 or exit/2
+ - fix include_lib call
+ - use try .. catch instead catch
+
+Based on the following errors when building with OTP 30:
+
+compile: warnings being treated as errors
+lux_html_parse.erl:12:14: invalid -include_lib path; expected a relative path of the form Application/Path
+%   12| -include_lib("lux.hrl").
+%     |
+
+compile: warnings being treated as errors
+lux_interpret.erl:1398:5: erlang:exit/2 is deprecated; use erlang:exit_signal/2 instead
+% 1398|     exit(Pid, shutdown),
+%     |     ^
+
+lux_interpret.erl:1403:13: erlang:exit/2 is deprecated; use erlang:exit_signal/2 instead
+% 1403|             exit(Pid, kill)
+%     |             ^
+
+Upstream-Status: Submitted [https://github.com/hawk/lux/pull/64]
+---
+ bin/ecover             |  6 ++++--
+ src/lux.hrl            | 12 ++++++++++++
+ src/lux_html_parse.erl |  2 +-
+ src/lux_interpret.erl  |  4 ++--
+ 4 files changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/bin/ecover b/bin/ecover
+index 6d6a3e5..343a49d 100755
+--- a/bin/ecover
++++ b/bin/ecover
+@@ -413,7 +413,7 @@ forward_input(Port) ->
+             exit(normal);
+         {error, Reason} ->
+             ReasonStr = file:format_fatal(Reason),
+-            catch log("\nSTDIN READ ERROR: ~s\n", [ReasonStr]),
++            try log("\nSTDIN READ ERROR: ~s\n", [ReasonStr]) catch _:_ -> ok end,
+             exit(normal);
+         Data when is_list(Data) ->
+             try
+@@ -421,7 +421,9 @@ forward_input(Port) ->
+                 forward_input(Port)
+             catch
+                 error:Reason ->
+-                    catch log("\nSTDIN FORWARD ERROR: ~s\n", [Reason]),
++                    try log("\nSTDIN FORWARD ERROR: ~s\n", [Reason])
++                    catch _:_ -> ok
++                    end,
+                     exit(normal)
+             end
+     end.
+diff --git a/src/lux.hrl b/src/lux.hrl
+index 2944db4..1173491 100644
+--- a/src/lux.hrl
++++ b/src/lux.hrl
+@@ -79,6 +79,18 @@
+            ).
+ -endif.
+ 
++%% erlang:exit/2 is deprecated in OTP 30 in favor of erlang:exit_signal/2,
++%% which is documented as available since OTP 29.
++-ifdef(OTP_RELEASE).
++-if(?OTP_RELEASE >= 29).
++    -define(EXIT_SIGNAL(Pid, Reason), erlang:exit_signal(Pid, Reason)).
++-else.
++    -define(EXIT_SIGNAL(Pid, Reason), erlang:exit(Pid, Reason)).
++-endif.
++-else.
++    -define(EXIT_SIGNAL(Pid, Reason), erlang:exit(Pid, Reason)).
++-endif.
++
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %% Records
+ 
+diff --git a/src/lux_html_parse.erl b/src/lux_html_parse.erl
+index a2910ac..6434b9b 100644
+--- a/src/lux_html_parse.erl
++++ b/src/lux_html_parse.erl
+@@ -9,7 +9,7 @@
+ 
+ -export([format_results/2, validate_html/2, parse_files/5]).
+ 
+--include_lib("lux.hrl").
++-include("lux.hrl").
+ -include_lib("xmerl/include/xmerl.hrl").
+ 
+ validate_html(HtmlFile, Opts) when is_list(HtmlFile) ->
+diff --git a/src/lux_interpret.erl b/src/lux_interpret.erl
+index a040297..39123c4 100644
+--- a/src/lux_interpret.erl
++++ b/src/lux_interpret.erl
+@@ -1395,12 +1395,12 @@ delete_shell(#istate{active_shell = ActiveShell, shells = OldShells} = I,
+     end.
+ 
+ kill_shell(Pid) ->
+-    exit(Pid, shutdown),
++    ?EXIT_SIGNAL(Pid, shutdown),
+     receive
+         {'DOWN', _, process, Pid, _Reason} ->
+             ok
+     after 100 ->
+-            exit(Pid, kill)
++            ?EXIT_SIGNAL(Pid, kill)
+     end.
+ 
+ all_shells(#istate{shells = OtherShells, active_shell = ActiveShell}) ->
